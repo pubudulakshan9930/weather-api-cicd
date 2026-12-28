@@ -15,3 +15,5 @@ dist/
 
 # Allow example environment files
 !.env.example
+
+k8s/jenkins-kubeconfig
