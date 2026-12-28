@@ -24,6 +24,19 @@ pipeline {
         '''
     }
 }
+stage('Frontend Build') {
+    steps {
+        echo 'Building React frontend for production...'
+
+        sh '''
+            docker run --rm \
+                --volumes-from jenkins \
+                -w "$WORKSPACE/frontend" \
+                node:24-alpine \
+                sh -c "npm ci && npm run build"
+        '''
+    }
+}
 
     }
 }
