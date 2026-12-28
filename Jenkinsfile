@@ -10,18 +10,20 @@ pipeline {
             }
         }
 
-        stage('Backend Tests') {
-            steps {
-                echo 'Running backend automated tests...'
+        
+    stage('Backend Tests') {
+        steps {
+        echo 'Running backend automated tests...'
 
-                sh '''
-                    docker run --rm \
-                        -v "$WORKSPACE/backend:/app" \
-                        -w /app \
-                        python:3.14-slim \
-                        sh -c "pip install --no-cache-dir -r requirements.txt && python -m pytest -v"
-                '''
-            }
-        }
+        sh '''
+            docker run --rm \
+                --volumes-from jenkins \
+                -w "$WORKSPACE/backend" \
+                python:3.14-slim \
+                sh -c "pip install --no-cache-dir -r requirements.txt && python -m pytest -v"
+        '''
+    }
+}
+
     }
 }
