@@ -10,6 +10,23 @@ pipeline {
             }
         }
 
+stage('Kubernetes Connection Test') {
+    steps {
+        withCredentials([
+            file(
+                credentialsId: 'weather-kubeconfig',
+                variable: 'KUBECONFIG'
+            )
+        ]) {
+            sh '''
+                kubectl get nodes
+                kubectl get deployments
+            '''
+        }
+    }
+}
+
+
         
     stage('Backend Tests') {
         steps {
