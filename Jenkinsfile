@@ -37,6 +37,23 @@ stage('Frontend Build') {
         '''
     }
 }
+stage('Docker Image Build') {
+    steps {
+        echo 'Building Docker images...'
+
+        sh '''
+            docker build \
+                -t pubudul/weather-api-backend:${BUILD_NUMBER} \
+                -t pubudul/weather-api-backend:latest \
+                "$WORKSPACE/backend"
+
+            docker build \
+                -t pubudul/weather-api-frontend:${BUILD_NUMBER} \
+                -t pubudul/weather-api-frontend:latest \
+                "$WORKSPACE/frontend"
+        '''
+    }
+}
 
     }
 }
