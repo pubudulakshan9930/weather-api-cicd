@@ -55,5 +55,36 @@ stage('Docker Image Build') {
     }
 }
 
+stage('Docker Hub Push') {
+    steps {
+        echo 'Pushing Docker images to Docker Hub...'
+
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'dockerhub-credentials',
+                usernameVariable: 'DOCKERHUB_USERNAME',
+                passwordVariable: 'DOCKERHUB_TOKEN'
+            )
+        ]) {
+            sh '''
+                set +x
+
+                echo "$DOCKERHUB_TOKEN" | docker login \
+                    --username "$DOCKERHUB_USERNAME" \
+                    --password-stdin
+
+                docker push pubudul/weather-api-backend:${BUILD_NUMBER}
+                docker push pubudul/weather-api-backend:latest
+
+                docker push pubudul/weather-api-frontend:${BUILD_NUMBER}
+                docker push pubudul/weather-api-frontend:latest
+
+                docker logout
+            '''
+        }
+    }
+}
+
+
     }
 }
