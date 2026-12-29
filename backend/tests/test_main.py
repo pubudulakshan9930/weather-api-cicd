@@ -146,3 +146,8 @@ def test_weather_endpoint_external_api_failure():
     assert response.json()["detail"] == (
         "Unable to retrieve weather data from Open-Meteo"
     )
+
+
+def test_intentional_pipeline_failure():
+    """Temporary test to verify Jenkins failure handling."""
+    assert False, "Intentional failure for CI/CD verification"
