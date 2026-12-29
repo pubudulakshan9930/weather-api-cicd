@@ -1,4 +1,4 @@
-
+# CI/CD verification: testing automatic Jenkins pipeline execution.
 from fastapi import FastAPI, HTTPException, Query
 import httpx
 from fastapi.middleware.cors import CORSMiddleware
