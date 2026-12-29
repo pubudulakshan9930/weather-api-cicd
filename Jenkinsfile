@@ -92,6 +92,10 @@ pipeline {
                     sh '''
                         set +x
 
+                        export DOCKER_CONFIG="$(mktemp -d)"
+
+                        trap 'docker logout >/dev/null 2>&1 || true; rm -rf "$DOCKER_CONFIG"' EXIT
+
                         echo "$DOCKERHUB_TOKEN" | docker login \
                             --username "$DOCKERHUB_USERNAME" \
                             --password-stdin
@@ -101,8 +105,6 @@ pipeline {
 
                         docker push pubudul/weather-api-frontend:${BUILD_NUMBER}
                         docker push pubudul/weather-api-frontend:latest
-
-                        docker logout
                     '''
                 }
             }
