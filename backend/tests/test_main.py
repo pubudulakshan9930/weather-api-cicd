@@ -148,6 +148,3 @@ def test_weather_endpoint_external_api_failure():
     )
 
 
-def test_intentional_pipeline_failure():
-    """Temporary test to verify Jenkins failure handling."""
-    assert False, "Intentional failure for CI/CD verification"
